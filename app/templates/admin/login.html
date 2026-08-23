@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block guest_content %}
+<div class="login-screen">
+  <form class="login-card" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="admin-brand center"><span class="brand-mark">B</span> Barath CMS</div>
+    <h1>Admin Login</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if not admin_configured %}
+    <p class="warning-box">No admin account is configured yet. Set the <code>ADMIN_PASSWORD</code> environment variable and restart the app to enable login.</p>
+    {% endif %}
+
+    <div class="form-row">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required autocomplete="username" {{ 'disabled' if not admin_configured }}>
+    </div>
+    <div class="form-row">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" {{ 'disabled' if not admin_configured }}>
+    </div>
+    <button type="submit" class="btn btn-primary" {{ 'disabled' if not admin_configured }}>Log In</button>
+    <a href="{{ url_for('main.index') }}" class="back-link">&larr; Back to site</a>
+  </form>
+</div>
+{% endblock %}

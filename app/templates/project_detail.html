@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} | Barath{% endblock %}
+{% block description %}{{ project.short_description }}{% endblock %}
+{% block content %}
+<section class="section project-detail">
+  <div class="container">
+    <a href="{{ url_for('main.index') }}#projects" class="back-link">&larr; Back to projects</a>
+    <div class="project-detail-header">
+      <p class="project-cat">{{ project.category.name if project.category else "Project" }} &middot; {{ project.year }}</p>
+      <h1>{{ project.name }}</h1>
+      <p class="project-detail-desc">{{ project.short_description }}</p>
+      <div class="project-actions">
+        {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>{% endif %}
+        {% if project.demo_url %}<a href="{{ project.demo_url }}" target="_blank" rel="noopener" class="btn btn-ghost">Live Demo</a>{% endif %}
+        {% if project.docs_url %}<a href="{{ project.docs_url }}" target="_blank" rel="noopener" class="btn btn-ghost">Documentation</a>{% endif %}
+      </div>
+    </div>
+
+    {% if project.image_url %}
+    <img class="project-detail-image" src="{{ project.image_url }}" alt="{{ project.name }} screenshot">
+    {% endif %}
+
+    <div class="project-detail-body">
+      <h2>Overview</h2>
+      <p>{{ project.full_description or project.short_description }}</p>
+
+      <h2>Technology Stack</h2>
+      <div class="project-tech">
+        {% for t in project.technologies %}<span class="tech-chip">{{ t.name }}</span>{% endfor %}
+      </div>
+    </div>
+
+    {% if related %}
+    <div class="related-projects">
+      <h2>Related Projects</h2>
+      <div class="project-grid">
+        {% for r in related %}
+        <article class="project-card">
+          <div class="project-body">
+            <p class="project-cat">{{ r.category.name if r.category else "Project" }}</p>
+            <h3>{{ r.name }}</h3>
+            <p class="project-desc">{{ r.short_description }}</p>
+            <div class="project-actions">
+              <a href="{{ url_for('main.project_detail', slug=r.slug) }}" class="btn btn-small btn-primary">View Details</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

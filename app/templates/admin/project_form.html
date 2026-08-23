@@ -1,0 +1,107 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ "Edit Project" if project else "Add Project" }}{% endblock %}
+{% block page_title %}{{ "Edit Project" if project else "Add Project" }}{% endblock %}
+{% block admin_content %}
+{% set f = form or project %}
+<form method="POST" enctype="multipart/form-data" class="admin-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="form-grid">
+    <div class="form-row">
+      <label for="name">Project Name *</label>
+      <input id="name" name="name" type="text" required maxlength="120" value="{{ f.name if f else '' }}">
+    </div>
+    <div class="form-row">
+      <label for="slug">Slug (optional — auto-generated if blank)</label>
+      <input id="slug" name="slug" type="text" maxlength="140" value="{{ f.slug if f else '' }}">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <label for="short_description">Short Description *</label>
+    <input id="short_description" name="short_description" type="text" required maxlength="300" value="{{ f.short_description if f else '' }}">
+  </div>
+
+  <div class="form-row">
+    <label for="full_description">Full Description</label>
+    <textarea id="full_description" name="full_description" rows="6">{{ f.full_description if f else '' }}</textarea>
+  </div>
+
+  <div class="form-grid">
+    <div class="form-row">
+      <label for="category_id">Category</label>
+      <select id="category_id" name="category_id">
+        <option value="">— None —</option>
+        {% for c in categories %}
+        <option value="{{ c.id }}" {{ 'selected' if project and project.category_id == c.id }}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="icon">Icon name</label>
+      <input id="icon" name="icon" type="text" maxlength="50" value="{{ f.icon if f else 'code' }}">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <label>Technologies</label>
+    <div class="checkbox-grid">
+      {% for t in technologies %}
+      <label class="checkbox-item">
+        <input type="checkbox" name="technologies" value="{{ t.id }}"
+          {{ 'checked' if project and t in project.technologies }}>
+        {{ t.name }}
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <div class="form-row">
+      <label for="github_url">GitHub URL</label>
+      <input id="github_url" name="github_url" type="url" maxlength="500" value="{{ f.github_url if f else '' }}">
+    </div>
+    <div class="form-row">
+      <label for="demo_url">Live Demo URL</label>
+      <input id="demo_url" name="demo_url" type="url" maxlength="500" value="{{ f.demo_url if f else '' }}">
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <div class="form-row">
+      <label for="docs_url">Documentation URL</label>
+      <input id="docs_url" name="docs_url" type="url" maxlength="500" value="{{ f.docs_url if f else '' }}">
+    </div>
+    <div class="form-row">
+      <label for="year">Project Year</label>
+      <input id="year" name="year" type="number" min="2000" max="2100" value="{{ f.year if f else 2026 }}">
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <div class="form-row">
+      <label for="display_order">Display Order</label>
+      <input id="display_order" name="display_order" type="number" value="{{ f.display_order if f else 0 }}">
+    </div>
+    <div class="form-row">
+      <label for="image_file">Project Image (upload)</label>
+      <input id="image_file" name="image_file" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+      {% if project and project.image_url %}<p class="muted">Current: {{ project.image_url }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="form-grid checkboxes-row">
+    <label class="checkbox-item">
+      <input type="checkbox" name="featured" {{ 'checked' if project and project.featured }}> Featured
+    </label>
+    <label class="checkbox-item">
+      <input type="checkbox" name="published" {{ 'checked' if (project and project.published) or not project }}> Published
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">{{ "Save Changes" if project else "Add Project" }}</button>
+    <a href="{{ url_for('admin.projects_list') }}" class="btn btn-ghost-admin">Cancel</a>
+  </div>
+</form>
+{% endblock %}

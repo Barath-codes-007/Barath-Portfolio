@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+{% block title %}Messages{% endblock %}
+{% block page_title %}Messages{% endblock %}
+{% block admin_content %}
+<div class="admin-toolbar">
+  <div class="filter-group">
+    <a href="{{ url_for('admin.messages_list', status='all') }}" class="btn btn-small {{ 'btn-primary' if status=='all' else 'btn-ghost-admin' }}">All</a>
+    <a href="{{ url_for('admin.messages_list', status='unread') }}" class="btn btn-small {{ 'btn-primary' if status=='unread' else 'btn-ghost-admin' }}">Unread</a>
+    <a href="{{ url_for('admin.messages_list', status='read') }}" class="btn btn-small {{ 'btn-primary' if status=='read' else 'btn-ghost-admin' }}">Read</a>
+    <a href="{{ url_for('admin.messages_list', status='archived') }}" class="btn btn-small {{ 'btn-primary' if status=='archived' else 'btn-ghost-admin' }}">Archived</a>
+  </div>
+</div>
+
+<div class="messages-list">
+  {% for m in messages %}
+  <div class="message-card status-{{ m.status }}">
+    <div class="message-head">
+      <strong>{{ m.name }}</strong> &lt;{{ m.email }}&gt;
+      <span class="muted">{{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+    </div>
+    {% if m.subject %}<p class="message-subject">{{ m.subject }}</p>{% endif %}
+    <p class="message-body">{{ m.body }}</p>
+    <div class="message-actions">
+      <form method="POST" action="{{ url_for('admin.message_status', message_id=m.id) }}" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="status" value="read">
+        <button type="submit" class="btn btn-small btn-ghost-admin">Mark Read</button>
+      </form>
+      <form method="POST" action="{{ url_for('admin.message_status', message_id=m.id) }}" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="status" value="archived">
+        <button type="submit" class="btn btn-small btn-ghost-admin">Archive</button>
+      </form>
+      <form method="POST" action="{{ url_for('admin.message_delete', message_id=m.id) }}" class="inline-form" data-confirm="Delete this message permanently?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-small btn-danger">Delete</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <p class="muted">No messages here.</p>
+  {% endfor %}
+</div>
+{% endblock %}

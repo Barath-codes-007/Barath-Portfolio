@@ -1,0 +1,67 @@
+{% extends "admin/base.html" %}
+{% block title %}Projects{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block admin_content %}
+<div class="admin-toolbar">
+  <form method="GET" class="search-form">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search projects…" aria-label="Search projects">
+    <button type="submit" class="btn btn-ghost-admin">Search</button>
+  </form>
+  <div class="toolbar-actions">
+    <a href="{{ url_for('admin.project_new') }}" class="btn btn-primary">+ Add Project</a>
+    <a href="{{ url_for('admin.export_projects') }}" class="btn btn-ghost-admin">Export JSON</a>
+    <form method="POST" action="{{ url_for('admin.import_projects') }}" enctype="multipart/form-data" class="import-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="file" name="import_file" accept="application/json" required>
+      <button type="submit" class="btn btn-ghost-admin">Import JSON</button>
+    </form>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Name</th><th>Category</th><th>Order</th><th>Featured</th><th>Published</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in projects %}
+    <tr>
+      <td>
+        <strong>{{ p.name }}</strong><br>
+        <span class="muted">/{{ p.slug }}</span>
+      </td>
+      <td>{{ p.category.name if p.category else "—" }}</td>
+      <td>{{ p.display_order }}</td>
+      <td>
+        <form method="POST" action="{{ url_for('admin.project_toggle', project_id=p.id, field='featured') }}" class="inline-form toggle-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="toggle-pill {{ 'on' if p.featured }}">{{ 'Yes' if p.featured else 'No' }}</button>
+        </form>
+      </td>
+      <td>
+        <form method="POST" action="{{ url_for('admin.project_toggle', project_id=p.id, field='published') }}" class="inline-form toggle-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="toggle-pill {{ 'on' if p.published }}">{{ 'Published' if p.published else 'Draft' }}</button>
+        </form>
+      </td>
+      <td class="actions-cell">
+        <a href="{{ url_for('admin.project_edit', project_id=p.id) }}" class="btn btn-small btn-ghost-admin">Edit</a>
+        <form method="POST" action="{{ url_for('admin.project_duplicate', project_id=p.id) }}" class="inline-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-small btn-ghost-admin">Duplicate</button>
+        </form>
+        <form method="POST" action="{{ url_for('admin.project_delete', project_id=p.id) }}" class="inline-form" data-confirm="Are you sure you want to permanently delete this project?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-small btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">No projects yet. Add your first one.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

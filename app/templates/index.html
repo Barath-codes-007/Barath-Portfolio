@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Hi, I'm</p>
+      <h1 class="hero-title">BARATH</h1>
+      <p class="hero-role">Python Developer <span class="dot">•</span> Web Developer</p>
+      <p class="hero-desc">{{ settings.hero_text if settings else "I build practical software, interactive web experiences, and tools while continuously exploring new technologies." }}</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="{{ settings.github_url if settings else 'https://github.com/Barath-codes-007' }}" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-num">{{ stats.total }}</span><span class="stat-label">Projects</span></div>
+        <div><span class="stat-num">{{ stats.technologies }}</span><span class="stat-label">Technologies</span></div>
+        <div><span class="stat-num">{{ stats.with_demo }}</span><span class="stat-label">Live Demos</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal" aria-hidden="true">
+      <div class="code-window">
+        <div class="code-window-bar"><span></span><span></span><span></span></div>
+        <pre class="code-block"><code>&gt;&gt;&gt; class Developer:
+    def __init__(self):
+        self.name = "Barath"
+        self.stack = ["Python", "Flask", "JS"]
+        self.curious = True
+
+    def build(self, idea):
+        return "shipped 🚀"</code></pre>
+      </div>
+      <div class="floating-chip chip-1">Python</div>
+      <div class="floating-chip chip-2">Flask</div>
+      <div class="floating-chip chip-3">JavaScript</div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+  </a>
+</section>
+
+<section id="about" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">About</h2>
+    <div class="about-grid reveal">
+      <div class="about-card">
+        <h3>Who I am</h3>
+        <p>A Python and web developer who enjoys turning ideas into working software — from small automation scripts to full web applications.</p>
+      </div>
+      <div class="about-card">
+        <h3>What I build</h3>
+        <p>Practical tools, interactive web experiences, and side projects that let me explore new libraries, frameworks, and problem spaces.</p>
+      </div>
+      <div class="about-card">
+        <h3>Philosophy</h3>
+        <p>Ship working software, keep learning, and favor clear, maintainable code over clever tricks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title reveal">Skills</h2>
+    <div class="skills-grid reveal">
+      <div class="skill-category">
+        <h3>Programming</h3>
+        <ul><li>Python</li><li>JavaScript</li></ul>
+      </div>
+      <div class="skill-category">
+        <h3>Web</h3>
+        <ul><li>HTML</li><li>CSS</li><li>Flask</li></ul>
+      </div>
+      <div class="skill-category">
+        <h3>Database</h3>
+        <ul><li>SQLite</li><li>SQL</li><li>PostgreSQL</li></ul>
+      </div>
+      <div class="skill-category">
+        <h3>Libraries &amp; Tools</h3>
+        <ul><li>Pandas</li><li>Chart.js</li><li>Three.js</li></ul>
+      </div>
+      <div class="skill-category">
+        <h3>Development</h3>
+        <ul><li>Git</li><li>GitHub</li><li>VS Code</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">Projects</h2>
+    <div class="project-controls reveal">
+      <div class="filter-group" id="filterGroup" role="tablist" aria-label="Filter projects by category">
+        <button class="filter-btn active" data-filter="all">All</button>
+        {% for c in categories %}
+        <button class="filter-btn" data-filter="{{ c.slug }}">{{ c.name }}</button>
+        {% endfor %}
+      </div>
+      <input type="search" id="projectSearch" class="search-input" placeholder="Search projects…" aria-label="Search projects">
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+      {% for p in projects %}
+      <article class="project-card" data-category="{{ p.category.slug if p.category else '' }}" data-name="{{ p.name|lower }}">
+        <div class="project-thumb">
+          {% if p.image_url %}
+            <img src="{{ p.image_url }}" alt="{{ p.name }} screenshot" loading="lazy">
+          {% else %}
+            <div class="project-thumb-fallback" aria-hidden="true">{{ p.icon[0]|upper if p.icon else p.name[0] }}</div>
+          {% endif %}
+          {% if p.featured %}<span class="badge-featured">Featured</span>{% endif %}
+        </div>
+        <div class="project-body">
+          <p class="project-cat">{{ p.category.name if p.category else "Project" }}</p>
+          <h3>{{ p.name }}</h3>
+          <p class="project-desc">{{ p.short_description }}</p>
+          <div class="project-tech">
+            {% for t in p.technologies %}<span class="tech-chip">{{ t.name }}</span>{% endfor %}
+          </div>
+          <div class="project-actions">
+            <a href="{{ url_for('main.project_detail', slug=p.slug) }}" class="btn btn-small btn-primary">View Details</a>
+            {% if p.github_url %}<a href="{{ p.github_url }}" target="_blank" rel="noopener" class="btn btn-small btn-ghost">GitHub</a>{% endif %}
+            {% if p.demo_url %}<a href="{{ p.demo_url }}" target="_blank" rel="noopener" class="btn btn-small btn-ghost">Live Demo</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p id="noResults" class="no-results" hidden>No projects found.</p>
+  </div>
+</section>
+
+<section id="journey" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title reveal">Learning Journey</h2>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <h3>Foundations</h3>
+        <p>Started with Python fundamentals — scripting, data structures, and problem solving.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Web Development</h3>
+        <p>Moved into HTML, CSS, JavaScript, and Flask to build full web applications.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Building in Public</h3>
+        <p>Shipping side projects — games, tools, and trackers — and sharing them on GitHub.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stats" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">Statistics</h2>
+    <div class="stats-grid reveal">
+      <div class="stat-card"><span class="stat-num-lg">{{ stats.total }}</span><span>Total Projects</span></div>
+      <div class="stat-card"><span class="stat-num-lg">{{ stats.featured }}</span><span>Featured</span></div>
+      <div class="stat-card"><span class="stat-num-lg">{{ stats.with_demo }}</span><span>Live Demos</span></div>
+      <div class="stat-card"><span class="stat-num-lg">{{ stats.with_github }}</span><span>On GitHub</span></div>
+      <div class="stat-card"><span class="stat-num-lg">{{ stats.technologies }}</span><span>Technologies</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title reveal">Services</h2>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <h3>Web Applications</h3>
+        <p>Flask-based web apps with clean architecture, from idea to deployment.</p>
+      </div>
+      <div class="service-card">
+        <h3>Automation &amp; Scripts</h3>
+        <p>Python tools that automate repetitive tasks and process data.</p>
+      </div>
+      <div class="service-card">
+        <h3>Interactive Front-Ends</h3>
+        <p>JavaScript-driven interfaces and visual experiences for the web.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">Contact</h2>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <p>Have a project in mind or just want to say hi? Send a message.</p>
+        <p><a href="mailto:{{ settings.contact_email if settings else 'barathcode007@gmail.com' }}">{{ settings.contact_email if settings else 'barathcode007@gmail.com' }}</a></p>
+        <p><a href="{{ settings.github_url if settings else 'https://github.com/Barath-codes-007' }}" target="_blank" rel="noopener">{{ settings.github_url if settings else 'github.com/Barath-codes-007' }}</a></p>
+      </div>
+      <form id="contactForm" class="contact-form" action="{{ url_for('main.contact_submit') }}" method="POST" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-row">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" required maxlength="120">
+        </div>
+        <div class="form-row">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" required maxlength="200">
+        </div>
+        <div class="form-row">
+          <label for="cf-subject">Subject</label>
+          <input id="cf-subject" name="subject" type="text" maxlength="200">
+        </div>
+        <div class="form-row">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" required maxlength="5000"></textarea>
+        </div>
+        <div class="honeypot" aria-hidden="true">
+          <label for="cf-website">Website</label>
+          <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary" id="contactSubmit">Send Message</button>
+        <p id="contactFormMsg" class="form-message" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

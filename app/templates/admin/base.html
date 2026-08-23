@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Admin{% endblock %} | Barath CMS</title>
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-body">
+{% if current_user.is_authenticated %}
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <div class="admin-brand"><span class="brand-mark">B</span> Barath CMS</div>
+    <nav class="admin-nav">
+      <a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if request.endpoint=='admin.dashboard' }}">Dashboard</a>
+      <a href="{{ url_for('admin.projects_list') }}" class="{{ 'active' if request.endpoint in ['admin.projects_list','admin.project_edit'] }}">Projects</a>
+      <a href="{{ url_for('admin.project_new') }}" class="{{ 'active' if request.endpoint=='admin.project_new' }}">Add Project</a>
+      <a href="{{ url_for('admin.messages_list') }}" class="{{ 'active' if request.endpoint=='admin.messages_list' }}">Messages</a>
+      <a href="{{ url_for('admin.settings_page') }}" class="{{ 'active' if request.endpoint=='admin.settings_page' }}">Settings</a>
+      <a href="{{ url_for('main.index') }}" target="_blank">View Site</a>
+      <a href="{{ url_for('admin.logout') }}" class="logout-link">Logout</a>
+    </nav>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+    </header>
+    <div class="admin-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endwith %}
+      {% block admin_content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% else %}
+  {% block guest_content %}{% endblock %}
+{% endif %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

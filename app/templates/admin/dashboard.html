@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block admin_content %}
+<div class="stat-cards">
+  <div class="stat-card-admin"><span class="num">{{ stats.total }}</span><span class="label">Total Projects</span></div>
+  <div class="stat-card-admin"><span class="num">{{ stats.featured }}</span><span class="label">Featured</span></div>
+  <div class="stat-card-admin"><span class="num">{{ stats.published }}</span><span class="label">Published</span></div>
+  <div class="stat-card-admin"><span class="num">{{ stats.drafts }}</span><span class="label">Drafts</span></div>
+  <div class="stat-card-admin"><span class="num">{{ stats.with_github }}</span><span class="label">On GitHub</span></div>
+  <div class="stat-card-admin"><span class="num">{{ stats.with_demo }}</span><span class="label">Live Demos</span></div>
+  <div class="stat-card-admin"><span class="num">{{ stats.messages }}</span><span class="label">Unread Messages</span></div>
+  <div class="stat-card-admin"><span class="num">{{ stats.technologies }}</span><span class="label">Technologies</span></div>
+</div>
+
+<div class="admin-panel">
+  <h2>Projects by Category</h2>
+  <div class="bar-chart">
+    {% for name, count in by_category %}
+    <div class="bar-row">
+      <span class="bar-label">{{ name }}</span>
+      <div class="bar-track"><div class="bar-fill" style="width: {{ (count / stats.total * 100) if stats.total else 0 }}%"></div></div>
+      <span class="bar-count">{{ count }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="admin-panel">
+  <h2>Quick Actions</h2>
+  <div class="quick-actions">
+    <a href="{{ url_for('admin.project_new') }}" class="btn btn-primary">+ Add Project</a>
+    <a href="{{ url_for('admin.projects_list') }}" class="btn btn-ghost-admin">Manage Projects</a>
+    <a href="{{ url_for('admin.messages_list') }}" class="btn btn-ghost-admin">View Messages</a>
+    <a href="{{ url_for('admin.export_projects') }}" class="btn btn-ghost-admin">Export Projects (JSON)</a>
+  </div>
+</div>
+{% endblock %}
