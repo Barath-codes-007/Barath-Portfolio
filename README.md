@@ -8,6 +8,14 @@ Built with **React 18**, **TypeScript**, **Vite 6**, HTML5 2D Canvas, and an ori
 
 ---
 
+
+## Live Portfolio
+
+**Visit my website:** [BARATH — Personal Engineering Portfolio](https://barath-codes-007.github.io/Barath-Portfolio/)
+
+Explore my projects, engineering work, and interactive opening construction animation.
+
+
 ## Key Features
 
 - **Opening Construction Swarm (`src/engine/swarm/`):** Clean-room TypeScript multi-agent cursor engine (`10–18` colored SVG cursors) that compiles the live DOM blueprint and reconstructs boxes, media frames, pen-tool dividers, alignment ruler guides, sibling component duplications, and typography character-by-character before transitioning into live flocking and `Go live` reveal.
