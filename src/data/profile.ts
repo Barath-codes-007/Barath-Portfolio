@@ -17,6 +17,14 @@ export interface PrincipleItem {
   description: string;
 }
 
+export interface SkillPillar {
+  id: string;
+  code: string;
+  title: string;
+  summary: string;
+  tools: string[];
+}
+
 export interface SocialLink {
   id: string;
   label: string;
@@ -124,6 +132,42 @@ export const PROFILE = {
           'Treating storage layout, network transport, physics timesteps, and interface responsiveness as one unified architecture.',
       },
     ] satisfies PrincipleItem[],
+    skillsTitle: 'Verified Engineering Stack & Capabilities',
+    skillsEyebrow: 'CAPABILITY MATRIX',
+    techStack: [
+      {
+        id: 'skill-01',
+        code: 'STACK // 01',
+        title: 'Systems & Backends',
+        summary:
+          'Deterministic APIs, double-entry financial invariants, WAL persistence, and automated test suites.',
+        tools: ['Python 3.12', 'FastAPI', 'Flask 3', 'SQLAlchemy', 'SQLite WAL', 'Pytest'],
+      },
+      {
+        id: 'skill-02',
+        code: 'STACK // 02',
+        title: 'AI, Vision & Audio',
+        summary:
+          'Local webcam hand-tracking, voice transcription workflows, safe math parsing, and speech synthesis.',
+        tools: ['MediaPipe', 'OpenCV', 'NumPy', 'Web Speech API', 'Vosk', 'PySide6'],
+      },
+      {
+        id: 'skill-03',
+        code: 'STACK // 03',
+        title: 'Real-Time & Hardware',
+        summary:
+          'Low-latency peer voice/video, room signaling, BLE GATT failover, and Android geofencing.',
+        tools: ['WebRTC', 'Socket.IO', 'WebSockets', 'WinRT GATT', 'Kotlin', 'MapLibre'],
+      },
+      {
+        id: 'skill-04',
+        code: 'STACK // 04',
+        title: 'Frontend & Simulation',
+        summary:
+          'Type-safe interactive interfaces, 3D WebGL geometry, 240Hz physics loops, and procedural audio.',
+        tools: ['TypeScript', 'React 18', 'Vite', 'Three.js', 'Phaser 3', 'Canvas 2D'],
+      },
+    ] satisfies SkillPillar[],
   },
   contact: {
     eyebrow: 'DIRECT CONNECT',

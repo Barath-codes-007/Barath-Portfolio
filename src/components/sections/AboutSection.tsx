@@ -1,6 +1,7 @@
 import { PROFILE } from '../../data/profile';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { GlassCard } from '../ui/GlassCard';
+import { TechTag } from '../ui/TechTag';
 import './AboutSection.css';
 
 export function AboutSection() {
@@ -52,6 +53,34 @@ export function AboutSection() {
             ))}
           </div>
         </GlassCard>
+
+        <div className="skills-band" data-swarm-id="skills-stack" data-swarm-role="box">
+          <div className="skills-band-head" data-swarm-id="skills-header" data-swarm-role="text">
+            <p className="section-eyebrow">{about.skillsEyebrow}</p>
+            <h3 className="skills-band-title">{about.skillsTitle}</h3>
+          </div>
+          <div className="skills-grid">
+            {about.techStack.map((pillar) => (
+              <GlassCard
+                key={pillar.id}
+                className="skill-card"
+                swarmId={pillar.id}
+                swarmRole="group"
+              >
+                <div className="skill-card-top">
+                  <span className="skill-code">{pillar.code}</span>
+                </div>
+                <h4 className="skill-title">{pillar.title}</h4>
+                <p className="skill-desc">{pillar.summary}</p>
+                <div className="skill-tags">
+                  {pillar.tools.map((tool) => (
+                    <TechTag key={tool} label={tool} />
+                  ))}
+                </div>
+              </GlassCard>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

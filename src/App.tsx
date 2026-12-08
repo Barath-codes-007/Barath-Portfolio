@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useState } from 'react';
-import { CustomCursor } from './components/layout/CustomCursor';
 import { MobileDrawer } from './components/layout/MobileDrawer';
 import { NavDock } from './components/layout/NavDock';
 import { SectionDivider } from './components/layout/SectionDivider';
@@ -12,6 +11,8 @@ import { MatrixSection } from './components/sections/MatrixSection';
 import { SwarmOverlay } from './engine/swarm/SwarmOverlay';
 import { useClipboardToast } from './hooks/useClipboardToast';
 import { useIntersectionActive, type SectionId } from './hooks/useIntersectionActive';
+
+const SWARM_DONE_KEY = 'barath:swarm:done';
 
 function getInitialSwarmState(): boolean {
   if (typeof window === 'undefined') return false;
@@ -27,15 +28,13 @@ function getInitialSwarmState(): boolean {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) return false;
 
-  if (mode === 'once' || mode === 'session') {
-    try {
-      if (window.sessionStorage.getItem('barath:swarm:done') === '1') {
-        return false;
-      }
-      window.sessionStorage.setItem('barath:swarm:done', '1');
-    } catch {
-      // Ignore storage access errors
+  // Persistent completion state: transition happens once per session
+  try {
+    if (window.sessionStorage.getItem(SWARM_DONE_KEY) === '1') {
+      return false;
     }
+  } catch {
+    // Ignore storage access errors
   }
 
   return true;
@@ -57,6 +56,12 @@ export function App() {
   }, []);
 
   const handleFinishSwarm = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(SWARM_DONE_KEY, '1');
+    } catch {
+      // Ignore storage access errors
+    }
+    document.documentElement.classList.remove('has-custom-cursor');
     setSwarmActive(false);
   }, []);
 
@@ -65,8 +70,6 @@ export function App() {
       <a href="#main-content" className="skip-to-content">
         Skip to content
       </a>
-
-      <CustomCursor disabled={swarmActive || mobileMenuOpen} />
 
       {swarmActive && <SwarmOverlay onFinish={handleFinishSwarm} />}
 

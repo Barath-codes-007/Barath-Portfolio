@@ -65,6 +65,7 @@ export function FlagshipsSection() {
               <div className="subcard-head">
                 <span className="badge-red">{card.badge}</span>
                 <div className="subcard-links">
+                  <span className="status-chip">{card.status}</span>
                   {card.githubUrl && (
                     <a
                       href={card.githubUrl}

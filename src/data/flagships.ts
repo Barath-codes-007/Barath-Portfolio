@@ -13,9 +13,12 @@ export interface FlagshipMetric {
   label: string;
 }
 
+export type ProjectMaturity = 'Completed' | 'v1 Edition' | 'Experiment' | 'Prototype';
+
 export interface FlagshipSubcard {
   id: string;
   badge: string;
+  status: ProjectMaturity;
   title: string;
   description: string;
   specs: string[];
@@ -26,6 +29,7 @@ export interface FlagshipSubcard {
 
 export const PRIMARY_FLAGSHIP = {
   badge: 'CORE ARCHITECTURE',
+  status: 'Completed' as ProjectMaturity,
   hardwareMeta: 'Mode: Zero-ML Deterministic • Seed 42 • SQLite WAL',
   title: 'CIVITRACE — Unified Civic Intelligence & Digital Twin',
   description:
@@ -130,6 +134,7 @@ export const FLAGSHIP_SUBCARDS: FlagshipSubcard[] = [
   {
     id: 'flagship-ledger',
     badge: 'FINTECH // SYSTEMS',
+    status: 'Completed',
     title: 'LEDGER Pro — Double-Entry Finance Platform',
     description:
       'Personal finance intelligence platform built on integer minor-unit (paise) Decimal accounting, genuine debit == credit journal verification, and strict per-user isolation.',
@@ -145,6 +150,7 @@ export const FLAGSHIP_SUBCARDS: FlagshipSubcard[] = [
   {
     id: 'flagship-echolink',
     badge: 'REAL-TIME // COMMS',
+    status: 'Completed',
     title: 'EchoLink Messenger Pro — WebRTC & Sockets',
     description:
       'Full-featured real-time chat, voice, and video communication platform supporting temporary and permanent rooms, threads, polls, and live peer calling.',
@@ -160,6 +166,7 @@ export const FLAGSHIP_SUBCARDS: FlagshipSubcard[] = [
   {
     id: 'flagship-airwheel',
     badge: 'AI / CV // DESKTOP',
+    status: 'Completed',
     title: 'AirWheel — Computer-Vision Steering System',
     description:
       'Local camera-based virtual steering controller transforming webcam hand landmarks into smooth analog steering, pedals, and gesture controls with zero cloud dependency.',

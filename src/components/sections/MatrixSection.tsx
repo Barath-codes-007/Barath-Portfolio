@@ -82,6 +82,13 @@ export function MatrixSection() {
               <div className="bento-card-top">
                 <span className="badge-red">{project.categoryBadge}</span>
                 <div className="bento-card-meta">
+                  <span
+                    className={`status-chip status-chip--${project.status
+                      .toLowerCase()
+                      .replace(/[^a-z0-9]+/g, '-')}`}
+                  >
+                    {project.status}
+                  </span>
                   <span className="sys-code">{project.sysCode}</span>
                   <a
                     href={project.githubUrl}
@@ -149,6 +156,13 @@ export function MatrixSection() {
                   <div className="bento-card-top">
                     <span className="badge-red">{project.categoryBadge}</span>
                     <div className="bento-card-meta">
+                      <span
+                        className={`status-chip status-chip--${project.status
+                          .toLowerCase()
+                          .replace(/[^a-z0-9]+/g, '-')}`}
+                      >
+                        {project.status}
+                      </span>
                       <span className="sys-code">{project.sysCode}</span>
                       <a
                         href={project.githubUrl}

@@ -44,6 +44,10 @@ body.is-swarm-building .reveal-block {
   transform: translateY(0);
 }
 
+body.is-swarm-building .reveal-block {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-block {
     opacity: 1;
