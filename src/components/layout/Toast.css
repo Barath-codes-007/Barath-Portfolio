@@ -1,0 +1,39 @@
+.toast-notification {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 100px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 980;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(12, 12, 14, 0.94);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: var(--text-bright);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.8),
+    0 0 24px rgba(239, 68, 68, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  max-width: calc(100vw - 32px);
+  transition:
+    transform 0.3s var(--ease-expo),
+    opacity 0.3s var(--ease-expo);
+}
+
+.toast-notification.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.toast-icon {
+  color: var(--accent-red);
+  flex-shrink: 0;
+}

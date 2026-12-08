@@ -1,0 +1,87 @@
+.custom-cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.custom-cursor-layer.is-visible {
+  opacity: 1;
+}
+
+.cursor-pointer-core {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin-left: -3px;
+  margin-top: -2px;
+  will-change: transform;
+  transition: scale 0.12s ease;
+}
+
+.custom-cursor-layer.is-pressed .cursor-pointer-core {
+  scale: 0.84;
+}
+
+.cursor-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.cursor-reticle-box {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  transition:
+    width 0.22s var(--ease-expo),
+    height 0.22s var(--ease-expo),
+    margin 0.22s var(--ease-expo),
+    border-color 0.22s var(--ease-expo),
+    border-radius 0.22s var(--ease-expo),
+    background-color 0.22s var(--ease-expo);
+}
+
+.custom-cursor-layer.is-interactive .cursor-reticle-box {
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  border-radius: 4px;
+  border-color: rgba(239, 68, 68, 0.85);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.custom-cursor-layer.is-pressed .cursor-reticle-box {
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+}
+
+.cursor-reticle-tag {
+  position: absolute;
+  top: 22px;
+  left: 16px;
+  padding: 2px 6px;
+  background: var(--accent-red);
+  color: #050505;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor-layer {
+    display: none;
+  }
+}

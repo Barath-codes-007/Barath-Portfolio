@@ -10,5 +10,10 @@ venv/
 .vscode/
 *.egg-info/
 .pytest_cache/
-app/static/uploads/*
-!app/static/uploads/.gitkeep
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+BARATH_PORTFOLIO_RESEARCH/
+legacy-flask/app/static/uploads/*
+!legacy-flask/app/static/uploads/.gitkeep

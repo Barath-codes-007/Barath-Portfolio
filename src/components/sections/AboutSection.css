@@ -1,0 +1,77 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  padding: 36px;
+}
+
+.about-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-paragraph {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--text-muted);
+}
+
+.about-paragraph strong {
+  color: var(--text-bright);
+  font-weight: 700;
+}
+
+.about-quote {
+  margin: 8px 0 0;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--accent-red);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text-bright);
+}
+
+.about-principles {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.principle-item {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.principle-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-red);
+  padding-top: 3px;
+}
+
+.principle-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-bright);
+  margin: 0 0 6px;
+}
+
+.principle-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 24px 20px;
+  }
+}

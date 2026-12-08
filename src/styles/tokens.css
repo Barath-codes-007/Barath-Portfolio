@@ -1,0 +1,46 @@
+:root {
+  /* Noir & Crimson Op-Art Palette */
+  --bg-dark: #050505;
+  --bg-surface: #0a0a0a;
+  --bg-card: rgba(14, 14, 14, 0.78);
+  --bg-card-hover: rgba(22, 22, 22, 0.92);
+  --hud-card-bg: #0f0f10;
+  --dock-bg: #000000;
+
+  --accent-red: #ef4444;
+  --accent-red-hover: #ff3333;
+  --accent-red-dark: #dc2626;
+  --accent-red-stroke: #c93a3a;
+  --accent-red-fill: rgba(201, 58, 58, 0.22);
+  --accent-red-glow: rgba(239, 68, 68, 0.22);
+  --accent-red-dim: rgba(239, 68, 68, 0.12);
+  --accent-red-border: rgba(239, 68, 68, 0.35);
+
+  --text-bright: #ffffff;
+  --text-main: #f5f5f5;
+  --text-muted: #c4c4cb;
+  --text-secondary: #a3a3a3;
+  --text-dim: #8a8a93;
+
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+
+  /* Typography */
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-script: 'Caveat', cursive;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Motion */
+  --radius-card: 12px;
+  --radius-btn: 6px;
+  --radius-pill: 9999px;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Swarm Palette */
+  --swarm-blue: #0d99ff;
+  --swarm-guide: #f24822;
+  --swarm-skeleton: #2d2f36;
+  --swarm-ruler-bg: #2c2c2c;
+}

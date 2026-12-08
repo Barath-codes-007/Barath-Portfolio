@@ -1,0 +1,44 @@
+.section-divider-bar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 10px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.divider-code {
+  color: var(--text-secondary);
+}
+
+.divider-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 15%,
+    rgba(255, 255, 255, 0.16) 85%,
+    transparent 100%
+  );
+}
+
+.divider-index {
+  color: var(--text-dim);
+}
+
+@media (max-width: 480px) {
+  .section-divider-bar {
+    padding: 0 16px 8px;
+    grid-template-columns: 1fr auto;
+    font-size: 11px;
+  }
+
+  .divider-rule {
+    display: none;
+  }
+}

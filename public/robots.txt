@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://barath-codes-007.github.io/Barath-Portfolio/sitemap.xml
